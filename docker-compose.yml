@@ -1,0 +1,95 @@
+name: toir
+
+x-service: &service
+  restart: unless-stopped
+  environment: &env
+    ConnectionStrings__Db: Host=db;Database=toir;Username=toir;Password=${DB_PASSWORD:-toir_dev}
+    Jwt__Key: ${JWT_KEY:-dev-only-key-change-me-0123456789abcdef}
+    Rabbit__Host: rabbitmq
+    Rabbit__User: toir
+    Rabbit__Password: ${RABBIT_PASSWORD:-toir_dev}
+    TZ: Europe/Moscow
+  depends_on:
+    db: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+  healthcheck:
+    test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080; printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3; grep -q ' 200 ' <&3"]
+    interval: 3s
+    retries: 30
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: toir
+      POSTGRES_USER: toir
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-toir_dev}
+    volumes:
+      - ./db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/02_logic.sql:/docker-entrypoint-initdb.d/02_logic.sql:ro
+      - ./db/03_import.sql:/docker-entrypoint-initdb.d/03_import.sql:ro
+      - ./db/04_demo.sql:/docker-entrypoint-initdb.d/04_demo.sql:ro
+      - ./db/data:/data:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h localhost: во время импорта сервер слушает только сокет
+      test: pg_isready -h localhost -U toir
+      interval: 3s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: toir
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:-toir_dev}
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 5s
+      retries: 30
+
+  mailpit:            # почтовая ловушка: письма видны на http://localhost:8025
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
+
+  auth-service:
+    <<: *service
+    build: { context: ., args: { PROJECT: AuthService } }
+
+  core-service:
+    <<: *service
+    build: { context: ., args: { PROJECT: CoreService } }
+
+  reporting-service:
+    <<: *service
+    build: { context: ., args: { PROJECT: ReportingService } }
+    environment:
+      <<: *env
+      Files__Key: ${FILES_KEY:-dev-only-files-key}
+
+  notification-service:
+    <<: *service
+    build: { context: ., args: { PROJECT: NotificationService } }
+    environment:
+      <<: *env
+      Smtp__Host: mailpit
+      Smtp__Port: 1025
+
+  gateway:
+    <<: *service
+    build: { context: ., args: { PROJECT: Gateway } }
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      auth-service: { condition: service_healthy }
+      core-service: { condition: service_healthy }
+      reporting-service: { condition: service_healthy }
+      notification-service: { condition: service_healthy }
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports: ["3000:80"]
+    depends_on:
+      gateway: { condition: service_healthy }
+
+volumes:
+  pgdata:
