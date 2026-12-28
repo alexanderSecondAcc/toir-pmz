@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Без Android SDK общий код можно проверить так: dotnet build mobile -p:TargetFramework=net9.0 -->
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net9.0-android</TargetFramework>
+    <OutputType Condition="'$(TargetFramework)' == 'net9.0-android'">Exe</OutputType>
+    <UseMaui Condition="'$(TargetFramework)' == 'net9.0-android'">true</UseMaui>
+    <SingleProject Condition="'$(TargetFramework)' == 'net9.0-android'">true</SingleProject>
+    <ApplicationTitle>ТОиР ПМЗ</ApplicationTitle>
+    <ApplicationId>ru.pmz.toir</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion>28.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <MauiIcon Include="Resources/AppIcon/appicon.svg" Color="#1c2b39" />
+    <ProjectReference Include="../src/Client/Client.csproj" />
+    <Compile Remove="Platforms/**" Condition="'$(TargetFramework)' == 'net9.0'" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="9.0.*" />
+    <PackageReference Include="ZXing.Net.Maui.Controls" Version="0.4.0" />
+  </ItemGroup>
+</Project>
