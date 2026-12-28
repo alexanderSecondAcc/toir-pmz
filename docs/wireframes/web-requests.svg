@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" font-family="Segoe UI, sans-serif" font-size="12" fill="#222"><rect x="0" y="0" width="760" height="440" fill="#fff" stroke="#777" rx="3"/>
+<text x="12" y="20" font-weight="bold">Веб: заявки</text>
+<rect x="0" y="32" width="130" height="408" fill="#e4e4e4" stroke="#777" rx="3"/>
+<text x="14" y="62">Сводка</text>
+<rect x="6" y="76" width="118" height="24" fill="#bbb" stroke="#777" rx="3"/>
+<text x="14" y="92">Заявки</text>
+<text x="14" y="122">Оборудование</text>
+<text x="14" y="152">График ТО</text>
+<text x="14" y="182">Материалы</text>
+<text x="14" y="212">Отчёты</text>
+<rect x="630" y="40" width="118" height="24" fill="#fff" stroke="#777" rx="3"/>
+<text x="689.0" y="56.0" text-anchor="middle">Уведомления (3)</text>
+<text x="146" y="86" font-weight="bold">Заявки</text>
+<rect x="640" y="70" width="108" height="26" fill="#ccc" stroke="#777" rx="3"/>
+<text x="694.0" y="87.0" text-anchor="middle">Новая заявка</text>
+<rect x="146" y="106" width="180" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="236.0" y="123.0" text-anchor="middle">Поиск</text>
+<rect x="334" y="106" width="98" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="383.0" y="123.0" text-anchor="middle">Статус ▾</text>
+<rect x="438" y="106" width="98" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="487.0" y="123.0" text-anchor="middle">Тип ▾</text>
+<rect x="542" y="106" width="98" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="591.0" y="123.0" text-anchor="middle">Приоритет ▾</text>
+<rect x="646" y="106" width="98" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="695.0" y="123.0" text-anchor="middle">Цех ▾</text>
+<rect x="146" y="146" width="602" height="26" fill="#eee" stroke="#777" rx="3"/>
+<text x="152" y="163" font-weight="bold">Номер</text>
+<text x="232" y="163" font-weight="bold">Оборудование</text>
+<text x="422" y="163" font-weight="bold">Описание</text>
+<text x="592" y="163" font-weight="bold">Бригада</text>
+<text x="662" y="163" font-weight="bold">Статус</text>
+<rect x="146" y="172" width="602" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="152" y="189">З-00016</text>
+<text x="232" y="189">EQ-001 16К20</text>
+<text x="422" y="189">Обрыв ремня</text>
+<text x="592" y="189">№1</text>
+<text x="662" y="189">В работе</text>
+<rect x="146" y="198" width="602" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="152" y="215">З-00015</text>
+<text x="232" y="215">EQ-005 2Е450</text>
+<text x="422" y="215">Ремонт</text>
+<text x="592" y="215">№1</text>
+<text x="662" y="215">Назначена</text>
+<rect x="146" y="224" width="602" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="152" y="241">З-00014</text>
+<text x="232" y="241">EQ-006 АДФ-1000</text>
+<text x="422" y="241">Перегрев</text>
+<text x="592" y="241">№2</text>
+<text x="662" y="241">Закрыта</text>
+<text x="146" y="270">Щелчок по строке открывает карточку заявки</text></svg>

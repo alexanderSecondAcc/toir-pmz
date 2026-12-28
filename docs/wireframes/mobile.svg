@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" width="560" font-family="Segoe UI, sans-serif" font-size="12" fill="#222"><rect x="0" y="0" width="560" height="480" fill="#fff" stroke="#777" rx="3"/>
+<text x="12" y="20" font-weight="bold">Мобильное приложение: список и авария</text>
+<rect x="16" y="34" width="250" height="434" fill="#fff" stroke="#777" rx="3"/>
+<rect x="286" y="34" width="250" height="434" fill="#fff" stroke="#777" rx="3"/>
+<rect x="24" y="60" width="234" height="54" fill="#fff" stroke="#777" rx="3"/>
+<text x="34" y="80" font-weight="bold">З-00016 · В работе</text>
+<text x="34" y="100">EQ-001 16К20</text>
+<rect x="24" y="122" width="234" height="54" fill="#fff" stroke="#777" rx="3"/>
+<text x="34" y="142" font-weight="bold">З-00015 · Назначена</text>
+<text x="34" y="162">EQ-005 2Е450</text>
+<text x="24" y="52">Заявки. На связи</text>
+<rect x="24" y="412" width="234" height="48" fill="#ccc" stroke="#777" rx="3"/>
+<text x="141.0" y="440.0" text-anchor="middle">Сообщить об аварии</text>
+<text x="294" y="52">Авария</text>
+<rect x="294" y="60" width="234" height="34" fill="#fff" stroke="#777" rx="3"/>
+<text x="411.0" y="81.0" text-anchor="middle">EQ-001 Токарный станок ▾</text>
+<rect x="294" y="102" width="234" height="70" fill="#fff" stroke="#777" rx="3"/>
+<text x="411.0" y="141.0" text-anchor="middle">Что случилось?</text>
+<rect x="294" y="180" width="234" height="90" fill="#eee" stroke="#777" rx="3"/>
+<text x="411.0" y="229.0" text-anchor="middle">Фото</text>
+<rect x="294" y="300" width="234" height="46" fill="#fff" stroke="#777" rx="3"/>
+<text x="411.0" y="327.0" text-anchor="middle">Сканировать код</text>
+<rect x="294" y="356" width="234" height="46" fill="#fff" stroke="#777" rx="3"/>
+<text x="411.0" y="383.0" text-anchor="middle">Сделать фото</text>
+<rect x="294" y="412" width="234" height="48" fill="#ccc" stroke="#777" rx="3"/>
+<text x="411.0" y="440.0" text-anchor="middle">Отправить</text></svg>

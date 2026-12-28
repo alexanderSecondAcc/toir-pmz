@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" font-family="Segoe UI, sans-serif" font-size="12" fill="#222"><rect x="0" y="0" width="760" height="440" fill="#fff" stroke="#777" rx="3"/>
+<text x="12" y="20" font-weight="bold">Веб: отчёты</text>
+<rect x="0" y="32" width="130" height="408" fill="#e4e4e4" stroke="#777" rx="3"/>
+<text x="14" y="62">Сводка</text>
+<text x="14" y="92">Заявки</text>
+<text x="14" y="122">Оборудование</text>
+<text x="14" y="152">График ТО</text>
+<text x="14" y="182">Материалы</text>
+<rect x="6" y="196" width="118" height="24" fill="#bbb" stroke="#777" rx="3"/>
+<text x="14" y="212">Отчёты</text>
+<rect x="630" y="40" width="118" height="24" fill="#fff" stroke="#777" rx="3"/>
+<text x="689.0" y="56.0" text-anchor="middle">Уведомления (3)</text>
+<text x="146" y="86" font-weight="bold">Отчёты</text>
+<rect x="146" y="106" width="92" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="192.0" y="123.0" text-anchor="middle">Простои ▾</text>
+<rect x="244" y="106" width="92" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="290.0" y="123.0" text-anchor="middle">с 01.01.2027</text>
+<rect x="342" y="106" width="92" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="388.0" y="123.0" text-anchor="middle">по 31.03.2027</text>
+<rect x="440" y="106" width="92" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="486.0" y="123.0" text-anchor="middle">Все цеха ▾</text>
+<rect x="538" y="106" width="92" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="584.0" y="123.0" text-anchor="middle">PDF ▾</text>
+<rect x="638" y="106" width="110" height="26" fill="#ccc" stroke="#777" rx="3"/>
+<text x="693.0" y="123.0" text-anchor="middle">Сформировать</text>
+<rect x="146" y="146" width="602" height="26" fill="#eee" stroke="#777" rx="3"/>
+<text x="152" y="163" font-weight="bold">Отчёт</text>
+<text x="302" y="163" font-weight="bold">Период</text>
+<text x="462" y="163" font-weight="bold">Состояние</text>
+<text x="562" y="163" font-weight="bold"></text>
+<rect x="146" y="172" width="602" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="152" y="189">Простои</text>
+<text x="302" y="189">01.01 – 31.03.2027</text>
+<text x="462" y="189">Готов</text>
+<text x="562" y="189">Открыть | Скачать PDF</text>
+<rect x="146" y="198" width="602" height="26" fill="#fff" stroke="#777" rx="3"/>
+<text x="152" y="215">Заявки</text>
+<text x="302" y="215">01.01 – 31.03.2027</text>
+<text x="462" y="215">Формируется</text>
+<text x="562" y="215"></text></svg>

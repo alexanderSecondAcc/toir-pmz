@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" font-family="Segoe UI, sans-serif" font-size="12" fill="#222"><rect x="0" y="0" width="560" height="400" fill="#fff" stroke="#777" rx="3"/>
+<text x="12" y="20" font-weight="bold">Веб: карточка заявки</text>
+<text x="16" y="50" font-weight="bold">З-00016 · EQ-001 Токарно-винторезный станок 16К20</text>
+<rect x="16" y="62" width="80" height="20" fill="#ddd" stroke="#777" rx="3"/>
+<text x="56.0" y="76.0" text-anchor="middle">В работе</text>
+<rect x="102" y="62" width="80" height="20" fill="#ddd" stroke="#777" rx="3"/>
+<text x="142.0" y="76.0" text-anchor="middle">Аварийная</text>
+<text x="16" y="106">Оборвался ремень привода, заклинило шпиндель</text>
+<text x="16" y="130">Причина</text>
+<text x="120" y="130">Износ ремня</text>
+<text x="16" y="150">Бригада</text>
+<text x="120" y="150">№1</text>
+<text x="16" y="170">Норматив</text>
+<text x="120" y="170">8–24 ч</text>
+<rect x="16" y="196" width="122" height="28" fill="#ccc" stroke="#777" rx="3"/>
+<text x="77.0" y="214.0" text-anchor="middle">Завершить</text>
+<rect x="146" y="196" width="122" height="28" fill="#fff" stroke="#777" rx="3"/>
+<text x="207.0" y="214.0" text-anchor="middle">Списать материал</text>
+<rect x="276" y="196" width="122" height="28" fill="#fff" stroke="#777" rx="3"/>
+<text x="337.0" y="214.0" text-anchor="middle">Нет материалов</text>
+<text x="16" y="252" font-weight="bold">Списанные материалы</text>
+<text x="16" y="272">Подшипник 6-205: 2 шт</text>
+<text x="16" y="300" font-weight="bold">Фото</text>
+<rect x="16" y="308" width="60" height="40" fill="#ddd" stroke="#777" rx="3"/>
+<rect x="84" y="308" width="110" height="40" fill="#fff" stroke="#777" rx="3"/>
+<text x="139.0" y="332.0" text-anchor="middle">Добавить фото</text>
+<text x="16" y="374">История: Назначена → В работе</text></svg>
