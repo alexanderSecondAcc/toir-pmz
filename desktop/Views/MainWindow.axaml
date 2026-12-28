@@ -1,0 +1,155 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Toir.Desktop.ViewModels" xmlns:c="using:Toir.Client"
+        x:Class="Toir.Desktop.Views.MainWindow" x:DataType="vm:MainViewModel"
+        Title="ТОиР АО «ПМЗ»" Icon="/icon.ico" Width="1150" Height="720" MinWidth="800" MinHeight="500">
+  <Panel>
+    <!-- вход -->
+    <StackPanel IsVisible="{Binding !IsLoggedIn}" Width="340" Spacing="10" VerticalAlignment="Center">
+      <TextBlock Classes="h" Text="Техническое обслуживание и ремонт" />
+      <TextBlock Text="Сервер" /><TextBox Text="{Binding ServerUrl}" />
+      <TextBlock Text="Email" /><TextBox Text="{Binding Email}" />
+      <TextBlock Text="Пароль" /><TextBox Text="{Binding Password}" PasswordChar="●" />
+      <TextBlock Classes="error" Text="{Binding Message}" />
+      <Button Classes="accent" Content="Войти" Command="{Binding LoginCommand}" IsDefault="{Binding !IsLoggedIn}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+    </StackPanel>
+
+    <DockPanel IsVisible="{Binding IsLoggedIn}" Margin="12">
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="{Binding UserName}" VerticalAlignment="Center" />
+          <Button Content="Обновить" Command="{Binding SyncCommand}" />
+          <Button Content="Выйти" Command="{Binding LogoutCommand}" />
+        </StackPanel>
+        <TextBox Width="320" HorizontalAlignment="Left" Text="{Binding Scan}" Watermark="Штрих-код или инв. номер, затем Enter">
+          <TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding FindScannedCommand}" /></TextBox.KeyBindings>
+        </TextBox>
+      </DockPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+        <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding State}" />
+        <TextBlock Text="{Binding Message}" TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+
+      <TabControl SelectedIndex="{Binding Tab}">
+        <TabItem Header="Заявки">
+          <Grid ColumnDefinitions="*,320" RowDefinitions="Auto,*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,8">
+              <TextBox Width="280" Watermark="Поиск" Text="{Binding Search}" />
+              <CheckBox Content="Только открытые" IsChecked="{Binding OpenOnly}" />
+            </StackPanel>
+            <DataGrid Grid.Row="1" ItemsSource="{Binding Requests}" SelectedItem="{Binding Request}" IsReadOnly="True" GridLinesVisibility="Horizontal">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер" Binding="{Binding R.Number}" />
+                <DataGridTextColumn Header="Создана" Binding="{Binding Created}" SortMemberPath="R.CreatedAt" />
+                <DataGridTextColumn Header="Инв. номер" Binding="{Binding R.InventoryNumber}" />
+                <DataGridTextColumn Header="Описание" Binding="{Binding R.Description}" Width="*" />
+                <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" />
+                <DataGridTextColumn Header="Бригада" Binding="{Binding Brigade}" />
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" />
+              </DataGrid.Columns>
+            </DataGrid>
+            <ScrollViewer Grid.Column="1" Grid.RowSpan="2" Margin="14,0,0,0">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="muted" Text="Выберите заявку" IsVisible="{Binding !HasRequest}" />
+                <StackPanel Spacing="4" IsVisible="{Binding HasRequest}">
+                  <TextBlock Classes="h" Text="{Binding Request.R.Number, FallbackValue=''}" />
+                  <TextBlock Text="{Binding Request.R.Equipment, FallbackValue=''}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" Text="{Binding Request.R.Description, FallbackValue=''}" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Classes="accent" Content="Начать работы" Command="{Binding StartWorkCommand}" IsVisible="{Binding CanStart}" />
+                <Button Classes="accent" Content="Закрыть заявку" Command="{Binding CloseRequestCommand}" IsVisible="{Binding CanClose}" />
+                <StackPanel Spacing="6" IsVisible="{Binding CanWriteOff}">
+                  <TextBlock Text="Списание материала" FontWeight="SemiBold" Margin="0,8,0,0" />
+                  <ComboBox ItemsSource="{Binding Materials}" SelectedItem="{Binding Material}" PlaceholderText="Материал" HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Name}" />
+                  <NumericUpDown Value="{Binding Quantity}" Minimum="0.01" Increment="1" />
+                  <TextBox Text="{Binding WriteoffComment}" Watermark="Комментарий" />
+                  <Button Content="Списать" Command="{Binding WriteOffCommand}" />
+                </StackPanel>
+                <StackPanel Spacing="6" IsVisible="{Binding CanWork}">
+                  <TextBlock Text="Отчёт о выполненных работах" FontWeight="SemiBold" Margin="0,8,0,0" />
+                  <TextBox Text="{Binding Report}" AcceptsReturn="True" TextWrapping="Wrap" Height="90" />
+                  <Button Classes="accent" Content="Завершить работы" Command="{Binding CompleteCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+            <StackPanel Grid.Row="2" Grid.ColumnSpan="2" IsVisible="{Binding HasPending}" Margin="0,8,0,0">
+              <TextBlock Text="Ждут отправки" FontWeight="SemiBold" />
+              <ItemsControl ItemsSource="{Binding Pending}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="c:PendingAction">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                      <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                      <TextBlock Classes="error" Text="{Binding Error}" VerticalAlignment="Center" />
+                      <Button Content="Убрать" Padding="6,2" Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).DiscardCommand}" CommandParameter="{Binding}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Grid>
+        </TabItem>
+
+        <TabItem Header="Новая заявка" IsEnabled="{Binding CanCreate}">
+          <StackPanel Width="460" HorizontalAlignment="Left" Spacing="8">
+            <TextBlock Text="Оборудование" />
+            <ComboBox ItemsSource="{Binding Equipment}" SelectedItem="{Binding NewEquipment}" HorizontalAlignment="Stretch" IsTextSearchEnabled="True" PlaceholderText="Выберите или отсканируйте код" />
+            <TextBlock Text="Что случилось" />
+            <TextBox Text="{Binding NewDescription}" AcceptsReturn="True" TextWrapping="Wrap" Height="110" />
+            <TextBlock Text="Приоритет" />
+            <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority}" />
+            <Button Classes="accent" Content="Создать аварийную заявку" Command="{Binding CreateRequestCommand}" />
+          </StackPanel>
+        </TabItem>
+
+        <TabItem Header="Оборудование">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+              <Button Content="Экспорт в CSV/Excel" Click="OnExport" />
+              <Button Content="Импорт из CSV/Excel" Click="OnImport" IsVisible="{Binding CanImport}" />
+            </StackPanel>
+            <DataGrid ItemsSource="{Binding Equipment}" IsReadOnly="True" GridLinesVisibility="Horizontal">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Инв. номер" Binding="{Binding E.InventoryNumber}" />
+                <DataGridTextColumn Header="Наименование" Binding="{Binding E.Name}" Width="*" />
+                <DataGridTextColumn Header="Модель" Binding="{Binding E.Model}" />
+                <DataGridTextColumn Header="Цех" Binding="{Binding E.Workshop}" />
+                <DataGridTextColumn Header="Введено" Binding="{Binding Commissioned}" SortMemberPath="E.CommissionedOn" />
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </TabItem>
+
+        <TabItem Header="Отчёты" IsVisible="{Binding CanReport}">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" ItemSpacing="8" LineSpacing="8">
+              <ComboBox ItemsSource="{Binding ReportTypes}" SelectedItem="{Binding ReportType}" />
+              <CalendarDatePicker SelectedDate="{Binding From}" />
+              <CalendarDatePicker SelectedDate="{Binding To}" />
+              <ComboBox ItemsSource="{Binding Formats}" SelectedItem="{Binding ReportFormat}" />
+              <Button Classes="accent" Content="Сформировать" Command="{Binding CreateReportCommand}" />
+              <Button Content="Скачать" Click="OnDownload" IsEnabled="{Binding ReportReady}" />
+              <Button Content="Печать" Command="{Binding PrintReportCommand}" IsEnabled="{Binding ReportPrintable}" />
+            </WrapPanel>
+            <DataGrid ItemsSource="{Binding Reports}" SelectedItem="{Binding SelectedReport}" IsReadOnly="True" GridLinesVisibility="Horizontal">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Отчёт" Binding="{Binding Type}" Width="*" />
+                <DataGridTextColumn Header="Период" Binding="{Binding Period}" />
+                <DataGridTextColumn Header="Формат" Binding="{Binding Format}" />
+                <DataGridTextColumn Header="Состояние" Binding="{Binding Status}" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </TabItem>
+
+        <TabItem Header="Настройки">
+          <StackPanel Width="380" HorizontalAlignment="Left" Spacing="8">
+            <TextBlock Text="Адрес сервера" /><TextBox Text="{Binding ServerUrl}" />
+            <TextBlock Text="Синхронизация, раз в минут" /><NumericUpDown Value="{Binding SyncMinutes}" Minimum="1" Maximum="120" FormatString="0" />
+            <CheckBox Content="Запускать вместе с Windows (в трее)" IsChecked="{Binding AutoStart}" />
+            <Button Content="Сохранить" Command="{Binding SaveSettingsCommand}" />
+          </StackPanel>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+  </Panel>
+</Window>

@@ -1,0 +1,24 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Toir.Desktop.App" RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="TextBlock.h"><Setter Property="FontSize" Value="18" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="#5d6b78" /></Style>
+    <Style Selector="TextBlock.error"><Setter Property="Foreground" Value="#b3261e" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  </Application.Styles>
+  <TrayIcon.Icons>
+    <TrayIcons>
+      <TrayIcon Icon="/icon.ico" ToolTipText="ТОиР АО «ПМЗ»" Clicked="OnOpen">
+        <TrayIcon.Menu>
+          <NativeMenu>
+            <NativeMenuItem Header="Открыть" Click="OnOpen" />
+            <NativeMenuItem Header="Синхронизировать" Click="OnSync" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="Выход" Click="OnExit" />
+          </NativeMenu>
+        </TrayIcon.Menu>
+      </TrayIcon>
+    </TrayIcons>
+  </TrayIcon.Icons>
+</Application>
