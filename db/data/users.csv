@@ -1,0 +1,15 @@
+email;full_name;role;workshop_number;brigade_number
+admin@pmz.local;Администратор ИТ-службы;admin;;
+egorov@pmz.local;Егоров А.А.;chief_engineer;;
+gromov@pmz.local;Громов В.В.;rms_head;;
+belov@pmz.local;Белов И.А.;engineer;;
+zaytsev@pmz.local;Зайцев П.Н.;engineer;;
+ivanov@pmz.local;Иванов И.И.;master;1;
+petrov@pmz.local;Петров П.П.;master;2;
+sidorov@pmz.local;Сидоров С.С.;master;3;
+foreman1@pmz.local;Бригадир бригады №1;foreman;1;1
+foreman2@pmz.local;Бригадир бригады №2;foreman;2;2
+foreman3@pmz.local;Бригадир бригады №3;foreman;3;3
+worker1@pmz.local;Слесарь бригады №1;worker;1;1
+worker2@pmz.local;Сварщик бригады №2;worker;2;2
+worker3@pmz.local;Электромонтёр бригады №3;worker;3;3
