@@ -43,7 +43,7 @@ services:
       RABBITMQ_DEFAULT_USER: toir
       RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:-toir_dev}
     healthcheck:
-      test: rabbitmq-diagnostics -q ping
+      test: rabbitmq-diagnostics -q check_port_connectivity
       interval: 5s
       retries: 30
 

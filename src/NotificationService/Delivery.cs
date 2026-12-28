@@ -42,11 +42,25 @@ public class EventConsumer(EventBus bus, LiveConnections live, IServiceScopeFact
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
-        await bus.SubscribeAsync("notifications", HandleAsync, ct);
+        await SubscribeAsync(ct);
         await foreach (var e in _mail.Reader.ReadAllAsync(ct))
         {
             try { await SendEmailAsync(e, ct); }
             catch (Exception ex) when (ex is not OperationCanceledException) { logger.LogError(ex, "Письмо не отправлено"); }
+        }
+    }
+
+    /// <summary>Брокер может быть ещё не готов: пробуем, пока не получится. Обрывы дальше чинит сам клиент RabbitMQ.</summary>
+    private async Task SubscribeAsync(CancellationToken ct)
+    {
+        while (true)
+        {
+            try { await bus.SubscribeAsync("notifications", HandleAsync, ct); return; }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                logger.LogWarning("Брокер недоступен: {Message}", ex.Message);
+                await Task.Delay(TimeSpan.FromSeconds(3), ct);
+            }
         }
     }
 
